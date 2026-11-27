@@ -4,7 +4,7 @@ A one-page, phone-friendly questionnaire I send a client before I touch their we
 
 This copy is the one I made for **JSKA Photography**, a family and wedding photographer. It's themed to her site (painted rust, blush and mustard, script lettering), so it feels like hers instead of a generic form.
 
-**Live page:** https://kalston96.github.io/jess-vibe-check/
+**Live page:** https://kalston96.github.io/Jess-Vibe-Check/
 
 ![Screenshot of the vibe check on a phone](docs/screenshot.png)
 
@@ -31,7 +31,7 @@ That's the whole thing: plain HTML, CSS and about 40 lines of JavaScript. No bui
 4. **Header:** change "Hey Jess" and the headline to the client's name and business.
 5. **Sections:** walk their site top to bottom and rewrite the rows in "Homepage", "Galleries" and "Other pages" to match what they actually have. Delete what doesn't apply.
 6. **Wording:** search for "Kaseen" and put in your own name, and change the first line of the answers in the script ("Jess's website vibe check").
-7. Turn on GitHub Pages (Settings > Pages > Deploy from a branch > `main` / root) and text them the link.
+7. Turn on GitHub Pages (Settings > Pages > Deploy from a branch > `main` / root) and text them the link. The address is `https://<your-username>.github.io/<Repo-Name>/`, and the repo name part is case-sensitive.
 
 ## License
 
