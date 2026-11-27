@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jess's Website Vibe Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Kreon:wght@400;600&family=Josefin+Sans:wght@600&family=Mrs+Saint+Delafield&family=Abril+Fatface&family=Caveat:wght@600&family=Outfit:wght@500&display=swap">
+<style>
+img{max-width:100%}
+[hidden]{display:none!important}
+:root{
+  --bg:#f5f1ea; --surface:#fbf9f5; --fg:#2b211d; --muted:#7a6660; --line:#e6dcd3;
+  --rust:#7f3119; --blush:#d9aba3; --mustard:#c99a35; --accent:#7f3119; --accent-soft:#f1dcd4; --on-accent:#fff;
+  --display:"Playfair Display", Georgia, serif;
+  --body:"Kreon", Georgia, serif;
+  --label:"Josefin Sans", "Segoe UI", system-ui, sans-serif;
+  --script:"Mrs Saint Delafield", "Brush Script MT", cursive;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#1d1715; --surface:#27201d; --fg:#f4ece6; --muted:#bca89f; --line:#3d322d;
+  --rust:#b9583a; --blush:#d9aba3; --mustard:#d9ad4f; --accent:#e08b6c; --accent-soft:#40261d; --on-accent:#1d1715; color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 var(--body);margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.paint{display:block;width:100%;height:70px}
+.wrap{max-width:720px;margin:0 auto;padding-block:4px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:18px}
+.hello{font:400 3.2rem/1 var(--script);color:var(--fg);margin:8px 0 0}
+header h1{font:700 italic clamp(1.7rem,5.5vw,2.4rem)/1.15 var(--display);letter-spacing:.04em;color:var(--rust);margin:4px 0 10px;text-wrap:balance}
+header p{margin:0 0 8px;color:var(--muted);max-width:60ch}
+.eyebrow{font:600 .72rem var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:10px 0 -8px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px}
+section h2{font:600 italic 1.3rem/1.25 var(--display);letter-spacing:.03em;margin:0}
+.now{color:var(--muted);font-size:.95rem;margin:-4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:7px 13px;font:600 .78rem var(--label);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ktc .chip{min-width:84px}
+.rows{display:flex;flex-direction:column;gap:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .name{min-width:0;flex:1 1 220px}
+.row .name b{font-weight:600}
+.row .name small{display:block;color:var(--muted);font-size:.88rem}
+.row .chips{gap:6px}
+.row .chip{padding:6px 10px;font-size:.7rem}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 .66rem var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sw span{width:52px;height:52px;border-radius:50% 46% 52% 44%;border:1px solid var(--line)}
+.type-now{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.type-now div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-width:0}
+.type-now small{display:block;color:var(--muted);font:600 .66rem var(--label);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+details{border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font:600 .78rem var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details[open] summary{margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{appearance:none;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:400 .95rem var(--body);min-width:0}
+.card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.card small{color:var(--muted)}
+.swatch{display:flex;height:30px;border-radius:4px;overflow:hidden}
+.swatch span{flex:1}
+.font-sample{font-size:1.7rem;line-height:1.1}
+label.field{display:flex;flex-direction:column;gap:6px;font-weight:600}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:10px 12px;font:400 1rem var(--body)}
+textarea{min-height:72px;resize:vertical}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.done{border-color:var(--accent)}
+pre#summary{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:14px;margin:0;font:400 .92rem/1.5 var(--body);max-height:340px;overflow:auto;user-select:all}
+.btn{appearance:none;border:0;background:var(--rust);color:#fff;border-radius:2px;padding:13px 22px;font:600 .82rem var(--label);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;align-self:flex-start}
+.note{color:var(--muted);font-size:.92rem;margin:0}
+footer{color:var(--muted);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg class="paint" viewBox="0 0 720 70" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 0h300c-10 30-40 52-110 58C110 64 40 50 0 40z" fill="var(--rust)"/>
+  <path d="M230 0h300c6 22-18 44-80 50-70 6-170-4-210-22z" fill="var(--blush)"/>
+  <path d="M470 0h250v54c-60 12-170 8-220-8-30-10-40-28-30-46z" fill="var(--mustard)"/>
+</svg>
+
+<main class="wrap">
+  <header>
+    <p class="hello">Hey Jess</p>
+    <h1>let's freshen up jska photography</h1>
+    <p>I went through your site top to bottom. For each part, just tap <b>Keep</b>, <b>Tweak</b> or <b>Change</b>. Skip anything you don't care about, and there are no wrong answers.</p>
+    <p>At the end, hit the button and text me what you picked. About 5 minutes.</p>
+  </header>
+
+  <p class="eyebrow">Your look</p>
+
+  <section>
+    <h2>Your colors</h2>
+    <p class="now">What you have now: painted rust, blush and mustard on soft cream.</p>
+    <div class="swatches" aria-hidden="true">
+      <div class="sw"><span style="background:#7f3119"></span>Rust</div>
+      <div class="sw"><span style="background:#d9aba3"></span>Blush</div>
+      <div class="sw"><span style="background:#c99a35"></span>Mustard</div>
+      <div class="sw"><span style="background:#f5f1ea"></span>Cream</div>
+      <div class="sw"><span style="background:#2b211d"></span>Ink</div>
+    </div>
+    <div class="chips ktc" data-q="colors-ktc" data-label="Colors" data-single="1">
+      <button class="chip" type="button">Keep</button><button class="chip" type="button">Tweak</button><button class="chip" type="button">Change</button>
+    </div>
+    <details>
+      <summary>Want some ideas?</summary>
+      <div class="grid" data-q="colors-ideas" data-label="Color ideas I liked">
+        <button class="card" type="button" data-value="Same colors, a little brighter"><div class="swatch"><span style="background:#a33c1c"></span><span style="background:#e7a79b"></span><span style="background:#e0a92b"></span><span style="background:#f8f4ee"></span></div>Same, but brighter</button>
+        <button class="card" type="button" data-value="Same colors, softer and lighter"><div class="swatch"><span style="background:#b56a52"></span><span style="background:#ecd0ca"></span><span style="background:#e2c27c"></span><span style="background:#fbf8f3"></span></div>Same, but softer</button>
+        <button class="card" type="button" data-value="Mercado bright (magenta, marigold, turquoise)"><div class="swatch"><span style="background:#c2185b"></span><span style="background:#f4a300"></span><span style="background:#1a9aa0"></span><span style="background:#f7efe6"></span></div>Mercado bright<small>Magenta, marigold, turquoise</small></button>
+        <button class="card" type="button" data-value="Embroidery on cream (black, red, rose)"><div class="swatch"><span style="background:#f3ece2"></span><span style="background:#1d1a1a"></span><span style="background:#b3202a"></span><span style="background:#e27396"></span></div>Embroidery on cream<small>Black, red, rose</small></button>
+        <button class="card" type="button" data-value="Black clay and gold"><div class="swatch"><span style="background:#1e1b1c"></span><span style="background:#3b3436"></span><span style="background:#c9a227"></span><span style="background:#efe6d2"></span></div>Black clay and gold</button>
+        <button class="card" type="button" data-value="Clean and simple (white, black, one pop)"><div class="swatch"><span style="background:#ffffff"></span><span style="background:#111111"></span><span style="background:#e0e0e0"></span><span style="background:#7f3119"></span></div>Clean and simple</button>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Your logo</h2>
+    <p class="now">Now: "jska" in bold letters with paint dots, and "photography" in handwriting underneath.</p>
+    <div class="chips ktc" data-q="logo" data-label="Logo" data-single="1">
+      <button class="chip" type="button">Keep</button><button class="chip" type="button">Tweak</button><button class="chip" type="button">Change</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your lettering</h2>
+    <div class="type-now" aria-hidden="true">
+      <div><span style="font:700 italic 1.4rem var(--display);letter-spacing:.06em;color:var(--rust)">jska photography</span><small>Headings</small></div>
+      <div><span style="font:400 2.2rem/1 var(--script)">Meet Jessica</span><small>Handwritten touches</small></div>
+      <div><span style="font:600 .8rem var(--label);letter-spacing:.2em;text-transform:uppercase">Learn more</span><small>Buttons and menu</small></div>
+    </div>
+    <div class="chips ktc" data-q="fonts-ktc" data-label="Lettering" data-single="1">
+      <button class="chip" type="button">Keep</button><button class="chip" type="button">Tweak</button><button class="chip" type="button">Change</button>
+    </div>
+    <details>
+      <summary>Want some ideas?</summary>
+      <div class="grid" data-q="fonts-ideas" data-label="Lettering ideas I liked">
+        <button class="card" type="button" data-value="Bold poster"><span class="font-sample" style="font-family:'Abril Fatface',Georgia,serif">Jess</span>Bold poster</button>
+        <button class="card" type="button" data-value="Elegant serif"><span class="font-sample" style="font-family:'Playfair Display',Georgia,serif;font-style:italic">Jess</span>Elegant</button>
+        <button class="card" type="button" data-value="Casual handwritten"><span class="font-sample" style="font-family:'Caveat','Comic Sans MS',cursive">Jess</span>Casual handwritten</button>
+        <button class="card" type="button" data-value="Clean modern"><span class="font-sample" style="font-family:'Outfit',system-ui,sans-serif">Jess</span>Clean and modern</button>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Painted shapes and drawings</h2>
+    <p class="now">Now: brush-stroke shapes behind photos, the butterfly, and the sunflower sketch by "Meet Jessica".</p>
+    <div class="chips ktc" data-q="art" data-label="Painted shapes and drawings" data-single="1">
+      <button class="chip" type="button">Keep</button><button class="chip" type="button">Tweak</button><button class="chip" type="button">Change</button>
+    </div>
+    <div class="chips" data-q="art-extra" data-label="Would like more">
+      <button class="chip" type="button">More flowers</button>
+      <button class="chip" type="button">Mexican or Oaxacan touches</button>
+      <button class="chip" type="button">Less going on</button>
+    </div>
+  </section>
+
+  <p class="eyebrow">Your homepage, top to bottom</p>
+
+  <section>
+    <h2>Homepage</h2>
+    <div class="rows">
+      <div class="row"><div class="name"><b>Big photo slideshow</b><small>Up top, on the painted rust shape</small></div>
+        <div class="chips" data-q="h-slideshow" data-label="Homepage slideshow" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Intro</b><small>"for the adventurous &amp; wild at heart"</small></div>
+        <div class="chips" data-q="h-intro" data-label="Homepage intro" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Email signup</b><small>The "subscribe" box</small></div>
+        <div class="chips" data-q="h-subscribe" data-label="Email signup" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Meet Jessica</b><small>Your photo and a few lines about you</small></div>
+        <div class="chips" data-q="h-meet" data-label="Meet Jessica" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Weddings, Family, Portrait tiles</b><small>Three tall photos that link to galleries</small></div>
+        <div class="chips" data-q="h-tiles" data-label="Gallery tiles" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Recent work</b><small>The big photo grid</small></div>
+        <div class="chips" data-q="h-recent" data-label="Recent work grid" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Reviews</b><small>Client quotes on the blush band</small></div>
+        <div class="chips" data-q="h-reviews" data-label="Reviews" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Instagram strip</b><small>Your posts at the bottom of every page</small></div>
+        <div class="chips" data-q="h-instagram" data-label="Instagram strip" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+    </div>
+  </section>
+
+  <p class="eyebrow">Your galleries and pages</p>
+
+  <section>
+    <h2>Galleries</h2>
+    <div class="rows">
+      <div class="row"><div class="name"><b>Weddings</b></div><div class="chips" data-q="g-weddings" data-label="Weddings gallery" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">New photos</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Engagement and couples</b></div><div class="chips" data-q="g-couples" data-label="Couples gallery" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">New photos</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Family and maternity</b></div><div class="chips" data-q="g-family" data-label="Family gallery" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">New photos</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Portrait</b></div><div class="chips" data-q="g-portrait" data-label="Portrait gallery" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">New photos</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Life style</b></div><div class="chips" data-q="g-lifestyle" data-label="Life style gallery" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">New photos</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Events</b></div><div class="chips" data-q="g-events" data-label="Events gallery" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">New photos</button><button class="chip" type="button">Remove</button></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Other pages</h2>
+    <div class="rows">
+      <div class="row"><div class="name"><b>About</b></div><div class="chips" data-q="p-about" data-label="About page" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Prices</b><small>Sessions from $295, weddings from $1,600</small></div><div class="chips" data-q="p-prices" data-label="Prices page" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Blog</b></div><div class="chips" data-q="p-blog" data-label="Blog" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Contact</b></div><div class="chips" data-q="p-contact" data-label="Contact page" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Update</button><button class="chip" type="button">Remove</button></div></div>
+      <div class="row"><div class="name"><b>Shop cart</b><small>The "Cart (0)" at the top</small></div><div class="chips" data-q="p-shop" data-label="Shop" data-single="1"><button class="chip" type="button">Keep</button><button class="chip" type="button">Remove</button><button class="chip" type="button">Not sure</button></div></div>
+    </div>
+    <div class="chips" data-q="add" data-label="Would like to add">
+      <button class="chip" type="button">Online booking</button>
+      <button class="chip" type="button">FAQ</button>
+      <button class="chip" type="button">Spanish version</button>
+      <button class="chip" type="button">Video</button>
+    </div>
+  </section>
+
+  <p class="eyebrow">A few quick ones</p>
+
+  <section>
+    <h2>Your name on the site</h2>
+    <p class="now">Right now it shows up as JSKA, Jska and jska.</p>
+    <div class="chips" data-q="name" data-label="Name style" data-single="1">
+      <button class="chip" type="button" data-value="JSKA">JSKA</button>
+      <button class="chip" type="button" data-value="Jska">Jska</button>
+      <button class="chip" type="button" data-value="jska (like the logo)">jska</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>What should the refresh do?</h2>
+    <div class="chips" data-q="purpose" data-label="Refresh should">
+      <button class="chip" type="button">More wedding inquiries</button>
+      <button class="chip" type="button">Show my newest work</button>
+      <button class="chip" type="button">Update my prices</button>
+      <button class="chip" type="button">Make booking easier</button>
+      <button class="chip" type="button">Fresher look</button>
+      <button class="chip" type="button">Clean up the little stuff</button>
+    </div>
+    <label class="field">Anything that bugs you about the site right now?
+      <input type="text" id="what-bugs-you" data-label="What bugs me now" placeholder="Optional">
+    </label>
+    <label class="field">Any websites you love the look of?
+      <input type="text" id="sites-liked" data-label="Sites I like" placeholder="Optional">
+    </label>
+  </section>
+
+  <section>
+    <h2>The practical stuff</h2>
+    <div class="chips" data-q="updates" data-label="Updates" data-single="1">
+      <button class="chip" type="button">I'll keep editing it myself</button>
+      <button class="chip" type="button">Kaseen can handle updates</button>
+      <button class="chip" type="button">Either is fine</button>
+    </div>
+    <label class="field">Any date you'd like it done by?
+      <input type="text" id="deadline" data-label="Done by" placeholder="Optional">
+    </label>
+    <label class="field">Anything else on your mind?
+      <textarea id="anything-else" data-label="Anything else" placeholder="Optional"></textarea>
+    </label>
+  </section>
+
+  <section class="done">
+    <h2>All set? Send it my way</h2>
+    <pre id="summary">Your picks will show up here.</pre>
+    <button class="btn" type="button" id="copy">Copy my answers</button>
+    <p class="note" id="copy-note">Then paste them in a text to Kaseen. If copying doesn't work, press and hold the box above to select it.</p>
+  </section>
+
+  <footer>Nothing here is sent anywhere. Your answers stay on this page until you copy them.</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll("[data-q]").forEach(g => {
+    const single = g.dataset.single === "1";
+    g.querySelectorAll("button").forEach(b => {
+      b.setAttribute("aria-pressed","false");
+      b.addEventListener("click", () => {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        if (single) g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false"));
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        render();
+      });
+    });
+  });
+  document.querySelectorAll("input[type=text],textarea").forEach(el => el.addEventListener("input", render));
+
+  function valueOf(b){ return b.dataset.value || b.textContent.trim(); }
+  function build(){
+    const lines = ["Jess's website vibe check"];
+    document.querySelectorAll("[data-q], input[type=text], textarea").forEach(el => {
+      if (el.dataset.q){
+        const picked = Array.from(el.querySelectorAll('button[aria-pressed="true"]')).map(valueOf);
+        if (picked.length) lines.push(el.dataset.label + ": " + picked.join(", "));
+      } else if (el.value && el.value.trim()){
+        lines.push(el.dataset.label + ": " + el.value.trim());
+      }
+    });
+    return lines.length > 1 ? lines.join("\n") : "";
+  }
+  function render(){
+    document.getElementById("summary").textContent = build() || "Your picks will show up here.";
+  }
+  document.getElementById("copy").addEventListener("click", () => {
+    const text = build();
+    const note = document.getElementById("copy-note");
+    if (!text){ note.textContent = "Pick a few things first, then copy."; return; }
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("summary"));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      note.textContent = "Selected. Copy it and paste it in a text to Kaseen.";
+    };
+    try {
+      navigator.clipboard.writeText(text).then(() => { note.textContent = "Copied. Paste it in a text to Kaseen."; }, fallback);
+    } catch(e){ fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
