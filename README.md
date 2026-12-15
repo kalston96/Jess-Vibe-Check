@@ -6,6 +6,8 @@ This copy is the one I made for **JSKA Photography**, a family and wedding photo
 
 **Live page:** https://kalston96.github.io/Jess-Vibe-Check/
 
+**Draft site preview (for JSKA to review):** https://kalston96.github.io/Jess-Vibe-Check/preview/
+
 ![Screenshot of the vibe check on a phone](docs/screenshot.png)
 
 ## Why it works
