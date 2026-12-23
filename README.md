@@ -35,6 +35,9 @@ That's the whole thing: plain HTML, CSS and about 40 lines of JavaScript. No bui
 6. **Wording:** search for "Kaseen" and put in your own name, and change the first line of the answers in the script ("Jess's website vibe check").
 7. Turn on GitHub Pages (Settings > Pages > Deploy from a branch > `main` / root) and text them the link. The address is `https://<your-username>.github.io/<Repo-Name>/`, and the repo name part is case-sensitive.
 
+## How changes are reviewed
+When the owner opens a pull request, Codex reviews it using `AGENTS.md` and `SECURITY.md` (switched on in the owner's Codex account, not in this repo). Claude fixes what it finds, then Claude does one final review. The steps are in `CLAUDE.md`.
+
 ## License
 
 MIT. Use it, change it, send it to your own clients.
